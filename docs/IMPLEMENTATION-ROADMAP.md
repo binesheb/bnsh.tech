@@ -82,3 +82,12 @@ Documentation-only improvements may proceed. Production, credentials, personal d
 | Date | Result |
 |---|---|
 | 2026-12-14 | Standard roadmap baseline created; project-specific status NOT ASSESSED pending evidence-based review |
+
+### 25 Dec 2026 — deployment lifecycle review: BNSH-WEB-DEP-001
+
+- Severity / confidence: Medium / High; control: NIST SSDF PO.3, PW.7, PS.2; owner unassigned.
+- Evidence and impact: Exact head CI #15 49332747454 npm install succeeds, npm lint fails ESLint9 no config; build skipped; no dependency lockfile, package.json latest tags. Installation/update or reproducibility may fail.
+- Remediation and verification evidence: Need compatible ESLint flat config and locked supported dependencies, followed by build qualification. No code or host changes.
+- Status: OPEN
+- Acceptance/dependencies: Clean install/lint/build must pass same revision, lockfile and deployment target confirmed.
+- Reviewer: automated repository maintenance, 2026-12-25. Residual risk: no live device, production deployment or release qualification performed in this review.
