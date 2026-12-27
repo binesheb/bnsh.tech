@@ -37,7 +37,7 @@ export default function Home() {
               <span>0{index + 1}</span>
               <h3>{name}</h3>
               <p>{description}</p>
-              <a href={url} target="_blank" rel="noreferrer">View project ↗</a>
+              <a href={url} target="_blank" rel="noreferrer" aria-label={`View project: ${name}`}>View project ↗</a>
             </article>
           ))}
         </div>
