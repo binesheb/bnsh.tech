@@ -18,8 +18,10 @@ The public operating layer of **BNSH** — a technology, design, automation and 
 
 ## Development
 
+Use Node.js 22 (as in CI). The committed lockfile pins the build dependencies.
+
 ```bash
-npm install
+npm ci --ignore-scripts
 npm run dev
 ```
 
@@ -35,7 +37,7 @@ Use a clean working tree and fast-forward-only Git updates so local work is neve
 git status --short
 git fetch --tags --prune
 git pull --ff-only origin main
-npm install
+npm ci --ignore-scripts
 npm run lint
 npm run build
 ```
@@ -44,8 +46,8 @@ If the update introduces a problem, restore the last known-good commit and rebui
 
 ```bash
 git log -n 5 --oneline
-git checkout <known-good-commit>
-npm install
+git checkout <known-good-commit> # a revision with a committed lockfile
+npm ci --ignore-scripts
 npm run build
 ```
 

@@ -91,3 +91,9 @@ Documentation-only improvements may proceed. Production, credentials, personal d
 - Status: OPEN
 - Acceptance/dependencies: Clean install/lint/build must pass same revision, lockfile and deployment target confirmed.
 - Reviewer: automated repository maintenance, 2026-12-25. Residual risk: no live device, production deployment or release qualification performed in this review.
+
+### 1 Jan 2027 — BNSH-WEB-DEP-001A: reproducible dependency resolution
+
+- Existing roadmap BNSH-WEB-DEP-001; the previously fixed ESLint configuration and recent successful validation run 52103301393 remain intact. Replace floating direct `latest` tags with the actual npm resolver versions, retain Next 16.5.3 and ESLint 9.39.5 from that successful CI, align Node types to CI's Node 22, commit lockfile v3 and use `npm ci` in the existing lightweight checks and manual-update documentation.
+- Isolated local Node 24.24.0/npm 11.21.3 verification: direct versions match all lock entries; each non-root entry has registry.npmjs.org provenance and integrity; clean `npm ci --ignore-scripts` installed 348 platform-compatible packages; lint completed with one existing nonblocking warning, optimized static Next/TypeScript build passed, lockfile unchanged. npm audit (full and production-only) reported zero known vulnerabilities at check time; not a blanket security certification. Exact repository Node 22 CI remains required.
+- No website layout/content, hosting target, deployment, external user data or self-update mechanism changes. Earlier revisions without a lockfile are not reproducible rollbacks. Status FIXED—UNVERIFIED for exact CI.
